@@ -1,0 +1,6 @@
+build/
+sync_*.csv
+bench_full.log
+*.o
+*.obj
+*.exe

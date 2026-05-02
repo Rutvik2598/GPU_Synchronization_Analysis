@@ -1,0 +1,21 @@
+// X-macro list of (BDX, BDY, TX, TY, TK) tuning configs swept across every
+// variant. Picked to span:
+//   - small vs large threads-per-block (64 .. 512)
+//   - skinny vs square block tiles
+//   - shallow vs deep K tile (8 vs 16)
+// so the synchronization cost shows up across regimes (load-bound, compute-
+// bound, register-tile-bound). Keep this list short - it gets multiplied by
+// the number of variants.
+//
+// CFG(BDX, BDY, TX, TY, TK)
+
+CFG( 8,  8, 4, 4,  8)   // 64 threads, 32x32 tile, shallow K
+CFG(16, 16, 4, 4,  8)   // 256 threads, 64x64 tile, shallow K
+CFG(16, 16, 4, 4, 16)   // 256 threads, 64x64 tile, deep K
+CFG(16, 16, 8, 8,  8)   // 256 threads, 128x128 tile, shallow K
+CFG(16, 16, 8, 8, 16)   // 256 threads, 128x128 tile, deep K
+CFG(32,  8, 4, 4, 16)   // 256 threads, 32x128 tile, deep K (skinny)
+CFG(32, 16, 4, 4, 16)   // 512 threads, 64x128 tile, deep K
+CFG( 8, 32, 4, 4, 16)   // 256 threads, 128x32 tile, deep K (skinny other axis)
+CFG(32, 32, 2, 2,  8)   // 1024 threads, 64x64 tile, tiny per-thread tile
+CFG(32, 32, 4, 4, 16)   // 1024 threads, 128x128 tile, deep K
